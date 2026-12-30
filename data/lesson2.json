@@ -1,0 +1,335 @@
+{
+  "lesson_id": "L02",
+  "title": "第 2 課：我的世界——住宅、作息、教室與人物 (Mi mundo)",
+  "accent": "es-ES",
+  "units": [
+    {
+      "unit_id": "L02_U01",
+      "title": "描述住宅與房間",
+      "dialogues": [
+        {
+          "id": "l02_u01_01",
+          "speaker": "male",
+          "es": "¿Dónde vives? Vivo en un piso pequeño en el centro de la ciudad.",
+          "zh": "你住在哪裡？我住在市中心一間小公寓裡。",
+          "accepted": [
+            "¿Dónde vives? Yo vivo en un piso pequeño en el centro de la ciudad."
+          ],
+          "distractors": [
+            "estoy",
+            "casa",
+            "grande"
+          ],
+          "note": "西班牙本土常用 piso 指「公寓」；表達位於某處用「en + 地點」。"
+        },
+        {
+          "id": "l02_u01_02",
+          "speaker": "female",
+          "es": "¿Cómo es tu piso? Es nuevo, moderno y muy bonito.",
+          "zh": "你的公寓怎麼樣？它很新、很現代又非常漂亮。",
+          "accepted": [
+            "¿Cómo es tu piso? Mi piso es nuevo, moderno y muy bonito."
+          ],
+          "distractors": [
+            "está",
+            "nueva",
+            "mucho"
+          ],
+          "note": "描述房子本質特徵（新舊、大小、漂亮與否）用 ser + 形容詞。"
+        },
+        {
+          "id": "l02_u01_03",
+          "speaker": "male",
+          "es": "¿Cuántas habitaciones tiene? Tiene dos dormitorios, un salón, cocina y un cuarto de baño.",
+          "zh": "有幾個房間？有兩間臥室、一間客廳、廚房和一間浴室。",
+          "accepted": [
+            "¿Cuántas habitaciones tiene? Tiene dos dormitorios, un salón, una cocina y un baño."
+          ],
+          "distractors": [
+            "Cuántos",
+            "hay",
+            "una"
+          ],
+          "note": "habitación 為陰性名詞，疑問詞需配合陰性複數用 ¿Cuántas?；詢問房子配備用 tener。"
+        },
+        {
+          "id": "l02_u01_04",
+          "speaker": "female",
+          "es": "En el salón hay un sofá, una mesa y dos sillones.",
+          "zh": "客廳裡有一張沙發、一張桌子和兩張單人扶手椅。",
+          "accepted": [
+            "Hay un sofá, una mesa y dos sillones en el salón."
+          ],
+          "distractors": [
+            "está",
+            "están",
+            "sillas"
+          ],
+          "note": "表達「某處存在某物」固定用 hay + 不定冠詞（un/una）或複數名詞，不可與定冠詞 el/la 連用。"
+        },
+        {
+          "id": "l02_u01_05",
+          "speaker": "male",
+          "es": "No tiene terraza, pero tiene un balcón, ascensor y aire acondicionado.",
+          "zh": "沒有露台，但有一個陽台、電梯和冷氣。",
+          "accepted": [
+            "No tiene terraza, pero tiene balcón, ascensor y aire acondicionado."
+          ],
+          "distractors": [
+            "hay",
+            "calefacción",
+            "una"
+          ],
+          "note": "西班牙住宅常見設備：ascensor（電梯）、calefacción（暖氣）、aire acondicionado（冷氣）。"
+        }
+      ]
+    },
+    {
+      "unit_id": "L02_U02",
+      "title": "日常作息與詢問時間",
+      "dialogues": [
+        {
+          "id": "l02_u02_01",
+          "speaker": "female",
+          "es": "¿Qué hora es? Es la una y media de la tarde.",
+          "zh": "現在幾點了？現在是下午一點半。",
+          "accepted": [
+            "¿Qué hora es? Es la una y treinta de la tarde."
+          ],
+          "distractors": [
+            "Son",
+            "las",
+            "cuarto"
+          ],
+          "note": "1 點鐘是單數，動詞用 Es la una；2 點到 12 點皆用複數 Son las...。"
+        },
+        {
+          "id": "l02_u02_02",
+          "speaker": "male",
+          "es": "¿A qué hora te levantas? Me levanto a las ocho menos cuarto.",
+          "zh": "你幾點起床？我七點四十五分起床。",
+          "accepted": [
+            "¿A qué hora te levantas? Yo me levanto a las ocho menos cuarto.",
+            "¿A qué hora te levantas? Me levanto a las siete y cuarenta y cinco."
+          ],
+          "distractors": [
+            "En",
+            "se",
+            "media"
+          ],
+          "note": "詢問「在幾點做某事」用 ¿A qué hora...?；「差一刻鐘到八點（7:45）」說 las ocho menos cuarto。"
+        },
+        {
+          "id": "l02_u02_03",
+          "speaker": "female",
+          "es": "Por la mañana desayuno café con leche y una tostada.",
+          "zh": "早上我吃早餐配咖啡加牛奶和一片烤吐司。",
+          "accepted": [
+            "Por la mañana yo desayuno café con leche y una tostada.",
+            "Desayuno café con leche y una tostada por la mañana."
+          ],
+          "distractors": [
+            "En",
+            "desayunas",
+            "un"
+          ],
+          "note": "單獨表達「在上午／下午／晚上」用介系詞 por（por la mañana）；desayunar 為規則 -ar 動詞。"
+        },
+        {
+          "id": "l02_u02_04",
+          "speaker": "male",
+          "es": "Estudio español en Madrid y mi clase comienza a las diez y cuarto.",
+          "zh": "我在馬德里學西班牙文，我的課十點十五分開始。",
+          "accepted": [
+            "Yo estudio español en Madrid y mi clase comienza a las diez y cuarto.",
+            "Estudio español en Madrid y mi clase empieza a las diez y cuarto."
+          ],
+          "distractors": [
+            "estudia",
+            "comienzo",
+            "menos"
+          ],
+          "note": "estudiar 第一人稱單數現在式為 estudio；「十點十五分」為 las diez y cuarto。"
+        },
+        {
+          "id": "l02_u02_05",
+          "speaker": "female",
+          "es": "Regreso a casa a las seis y ceno con mi familia a las nueve.",
+          "zh": "我六點回家，九點和家人一起吃晚餐。",
+          "accepted": [
+            "Vuelvo a casa a las seis y ceno con mi familia a las nueve.",
+            "Yo regreso a casa a las seis y ceno con mi familia a las nueve."
+          ],
+          "distractors": [
+            "en",
+            "cena",
+            "son"
+          ],
+          "note": "西班牙人晚餐時間普遍較晚（約晚上 9 點至 10 點半）；regresar 和 cenar 皆為規則 -ar 動詞。"
+        }
+      ]
+    },
+    {
+      "unit_id": "L02_U03",
+      "title": "教室物品與空間方位",
+      "dialogues": [
+        {
+          "id": "l02_u03_01",
+          "speaker": "male",
+          "es": "En la clase hay una pizarra, un mapa y veinte sillas.",
+          "zh": "教室裡有一塊黑板、一張地圖和二十張椅子。",
+          "accepted": [
+            "Hay una pizarra, un mapa y veinte sillas en la clase."
+          ],
+          "distractors": [
+            "están",
+            "el",
+            "los"
+          ],
+          "note": "注意 mapa 雖然以 -a 結尾，但屬於陽性名詞，須搭配 un mapa / el mapa。"
+        },
+        {
+          "id": "l02_u03_02",
+          "speaker": "female",
+          "es": "La mochila está encima de la mesa y la papelera está debajo.",
+          "zh": "後背包在桌子上面，字紙簍在桌子下面。",
+          "accepted": [
+            "La mochila está sobre la mesa y la papelera está debajo."
+          ],
+          "distractors": [
+            "es",
+            "hay",
+            "delante"
+          ],
+          "note": "指出特定物品的位置用「定冠詞 + 名詞 + está + 方位詞」；encima de（在…上面）、debajo（在下面）。"
+        },
+        {
+          "id": "l02_u03_03",
+          "speaker": "male",
+          "es": "El ordenador está al lado de la ventana, allí.",
+          "zh": "電腦就在那邊，窗戶旁邊。",
+          "accepted": [
+            "El ordenador está allí, al lado de la ventana."
+          ],
+          "distractors": [
+            "computadora",
+            "es",
+            "aquí"
+          ],
+          "note": "西班牙本土稱「電腦」為 ordenador（拉美多用 computadora）；方位副詞依距離近到遠為 aquí → ahí → allí。"
+        },
+        {
+          "id": "l02_u03_04",
+          "speaker": "female",
+          "es": "¿Dónde están los bolígrafos? Están aquí, encima del cuaderno.",
+          "zh": "原子筆在哪裡？在這裡，筆記本上面。",
+          "accepted": [
+            "¿Dónde están los bolis? Están aquí, encima del cuaderno."
+          ],
+          "distractors": [
+            "está",
+            "de el",
+            "allí"
+          ],
+          "note": "複數物品用 están；介系詞 de 遇到陽性單數定冠詞 el 時，必須縮寫為 del（encima del cuaderno）。"
+        },
+        {
+          "id": "l02_u03_05",
+          "speaker": "male",
+          "es": "Mi silla está delante de la mesa y la pizarra está enfrente.",
+          "zh": "我的椅子在桌子前面，黑板就在對面。",
+          "accepted": [
+            "Mi silla está frente a la mesa y la pizarra está enfrente."
+          ],
+          "distractors": [
+            "detrás",
+            "es",
+            "debajo"
+          ],
+          "note": "delante de 表示「在…前方」，detrás de 表示「在…後方」，enfrente 表示「在對面」。"
+        }
+      ]
+    },
+    {
+      "unit_id": "L02_U04",
+      "title": "描述人物外貌、性格與比較級",
+      "dialogues": [
+        {
+          "id": "l02_u04_01",
+          "speaker": "male",
+          "es": "Me llamo Juan. Soy alto, rubio y tengo los ojos verdes.",
+          "zh": "我叫 Juan。我個子高、金髮，而且有雙綠色的眼睛。",
+          "accepted": [
+            "Me llamo Juan. Yo soy alto, rubio y tengo los ojos verdes."
+          ],
+          "distractors": [
+            "Estoy",
+            "alta",
+            "llevo"
+          ],
+          "note": "描述身高髮色用 ser（soy alto, rubio）；描述眼睛或頭髮特徵固定用 tener + 定冠詞（tengo los ojos verdes）。"
+        },
+        {
+          "id": "l02_u04_02",
+          "speaker": "female",
+          "es": "Elisa es morena, tiene el pelo corto y lleva gafas.",
+          "zh": "Elisa 是深色頭髮，留著短髮，而且戴眼鏡。",
+          "accepted": [
+            "Elisa es morena, tiene el pelo corto y usa gafas."
+          ],
+          "distractors": [
+            "moreno",
+            "está",
+            "llevan"
+          ],
+          "note": "表達「戴眼鏡、穿戴衣物或飾品」固定用動詞 llevar（lleva gafas / lleva una camisa roja）。"
+        },
+        {
+          "id": "l02_u04_03",
+          "speaker": "male",
+          "es": "Mi amiga Pilar es muy simpática, inteligente y amable.",
+          "zh": "我的朋友 Pilar 非常親切、聰明又友善。",
+          "accepted": [
+            "Pilar, mi amiga, es muy simpática, inteligente y amable."
+          ],
+          "distractors": [
+            "simpático",
+            "está",
+            "mucho"
+          ],
+          "note": "形容性格特質用 ser；以 -o/-a 結尾的形容詞需配合性別（simpática），以 -e 結尾則男女同形（inteligente, amable）。"
+        },
+        {
+          "id": "l02_u04_04",
+          "speaker": "female",
+          "es": "Paco es más alto que Pedro, pero Pedro es tan simpático como Paco.",
+          "zh": "Paco 比 Pedro 高，但 Pedro 和 Paco 一樣親切。",
+          "accepted": [
+            "Paco es más alto que Pedro, pero Pedro es igual de simpático que Paco."
+          ],
+          "distractors": [
+            "menos",
+            "tanto",
+            "alta"
+          ],
+          "note": "比較級句型：較高級用「más + 形容詞 + que」；同等級用「tan + 形容詞 + como」。"
+        },
+        {
+          "id": "l02_u04_05",
+          "speaker": "male",
+          "es": "Este piso es menos luminoso que el tuyo, pero es más barato.",
+          "zh": "這間公寓沒有你的那麼明亮，但是比較便宜。",
+          "accepted": [
+            "Este piso es menos luminoso que tu piso, pero es más barato."
+          ],
+          "distractors": [
+            "Esta",
+            "como",
+            "caro"
+          ],
+          "note": "較低級比較句型為「menos + 形容詞 + que」，可同時用來比較人或住宅等事物。"
+        }
+      ]
+    }
+  ]
+}

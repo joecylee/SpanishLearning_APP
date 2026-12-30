@@ -1,0 +1,30 @@
+{
+  "name": "Hola西語｜西班牙本土西語學習",
+  "short_name": "Hola西語",
+  "description": "專為台灣學習者打造的西班牙本土西語（es-ES）多鄰國式互動學習 APP",
+  "lang": "zh-TW",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#58cc02",
+  "categories": [
+    "education",
+    "languages"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

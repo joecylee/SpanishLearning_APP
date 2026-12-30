@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Hola西語｜西班牙本土西語學習</title>
+  <meta name="theme-color" content="#58cc02" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Hola西語" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <style>
+    :root {
+      --green: #58cc02;
+      --green-dark: #46a302;
+      --green-light: #d7ffb8;
+      --blue: #1cb0f6;
+      --blue-dark: #1899d6;
+      --red: #ff4b4b;
+      --red-dark: #ea2b2b;
+      --red-light: #ffdfe0;
+      --gold: #ffc800;
+      --gold-dark: #e5a500;
+      --purple: #ce82ff;
+      --bg: #ffffff;
+      --surface: #f7f7f7;
+      --border: #e5e5e5;
+      --text: #3c3c3c;
+      --muted: #777777;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro TC", "Noto Sans TC", "PingFang TC", sans-serif;
+      background: #f0f2f5;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100dvh;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 24px rgba(0,0,0,0.08);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #fff;
+      border-bottom: 2px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--green-dark);
+    }
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 16px calc(84px + env(safe-area-inset-bottom));
+    }
+    .lesson-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .lesson-tab {
+      flex: 1;
+      min-width: 120px;
+      border: 2px solid var(--border);
+      border-bottom-width: 4px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: transform 0.1s;
+    }
+    .lesson-tab.active {
+      border-color: var(--green);
+      background: var(--green-light);
+      color: var(--green-dark);
+    }
+    .lesson-banner {
+      background: linear-gradient(135deg, var(--green), #43b600);
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 0 var(--green-dark);
+    }
+    .lesson-banner small { opacity: 0.9; font-weight: 700; display: block; margin-bottom: 4px; }
+    .lesson-banner h2 { margin: 0; font-size: 18px; line-height: 1.35; }
+    .path-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .unit-card {
+      border: 2px solid var(--border);
+      border-bottom-width: 5px;
+      border-radius: 18px;
+      padding: 16px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .unit-card:active { transform: translateY(2px); }
+    .unit-card.done {
+      border-color: var(--gold);
+      background: #fffdf0;
+    }
+    .unit-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 0 var(--green-dark);
+    }
+    .unit-card.done .unit-badge {
+      background: var(--gold);
+      box-shadow: 0 4px 0 var(--gold-dark);
+    }
+    .unit-info { flex: 1; }
+    .unit-info h3 { margin: 0 0 4px; font-size: 16px; }
+    .unit-info p { margin: 0; font-size: 13px; color: var(--muted); }
+    .start-pill {
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      box-shadow: 0 3px 0 var(--blue-dark);
+      white-space: nowrap;
+    }
+    /* Quiz overlay */
+    .quiz-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #fff;
+      display: none;
+      flex-direction: column;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .quiz-overlay.open { display: flex; }
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+    }
+    .icon-btn {
+      border: none;
+      background: transparent;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--muted);
+      padding: 4px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 14px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 99px;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .quiz-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .q-type {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--purple);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .q-prompt {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.4;
+      margin: 0;
+    }
+    .audio-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .audio-btn {
+      border: 2px solid var(--blue-dark);
+      border-bottom-width: 4px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .audio-btn.slow {
+      background: #fff;
+      color: var(--blue-dark);
+      border-color: var(--blue);
+    }
+    .audio-btn:active { transform: translateY(2px); }
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      text-align: left;
+      border: 2px solid var(--border);
+      border-bottom-width: 4px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .option-btn.selected {
+      border-color: var(--blue);
+      background: #ddf4ff;
+      color: #0b6998;
+    }
+    .answer-tray {
+      min-height: 62px;
+      border-top: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+      padding: 10px 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-content: flex-start;
+    }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      border: 2px solid var(--border);
+      border-bottom-width: 4px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .chip.used {
+      opacity: 0.28;
+      pointer-events: none;
+    }
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .match-card {
+      border: 2px solid var(--border);
+      border-bottom-width: 4px;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      background: #fff;
+      cursor: pointer;
+      text-align: center;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .match-card.selected { border-color: var(--blue); background: #ddf4ff; }
+    .match-card.matched { border-color: var(--green); background: var(--green-light); opacity: 0.55; pointer-events: none; }
+    .match-card.wrong { border-color: var(--red); background: var(--red-light); }
+    .quiz-footer {
+      border-top: 2px solid var(--border);
+      padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+      background: #fff;
+    }
+    .quiz-footer.correct { background: var(--green-light); border-top-color: var(--green); }
+    .quiz-footer.wrong { background: var(--red-light); border-top-color: var(--red); }
+    .feedback-box {
+      margin-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .feedback-box strong { display: block; font-size: 17px; margin-bottom: 4px; }
+    .primary-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--green);
+      box-shadow: 0 4px 0 var(--green-dark);
+      cursor: pointer;
+    }
+    .primary-btn:disabled {
+      background: #e5e5e5;
+      color: #afafaf;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .primary-btn.danger {
+      background: var(--red);
+      box-shadow: 0 4px 0 var(--red-dark);
+    }
+    /* Phrasebook */
+    .phrase-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .phrase-es { font-size: 16px; font-weight: 800; color: #1b1b1b; margin-bottom: 4px; }
+    .phrase-zh { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+    .phrase-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .mini-btn {
+      border: 2px solid var(--border);
+      border-bottom-width: 3px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 6px;
+    }
+    /* Paco Guilt Simulator */
+    .paco-card {
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      background: #fff;
+      margin-bottom: 16px;
+    }
+    .paco-face { font-size: 72px; line-height: 1.1; margin-bottom: 8px; }
+    .line-mock {
+      background: #7494c0;
+      border-radius: 16px;
+      padding: 14px;
+      color: #fff;
+      text-align: left;
+      margin-top: 14px;
+    }
+    .line-bubble {
+      background: #fff;
+      color: #222;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-top: 8px;
+      display: inline-block;
+    }
+    .slider-wrap {
+      margin-top: 16px;
+      text-align: left;
+    }
+    .slider-wrap input { width: 100%; accent-color: var(--green); }
+    /* Bottom nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      background: #fff;
+      border-top: 2px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      color: var(--blue-dark);
+      background: #eef9ff;
+    }
+    .nav-btn span.ico { font-size: 20px; }
+    .audio-status {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">🇪🇸 Hola西語 <span style="font-size:11px;background:#eef9ff;color:#1899d6;padding:2px 6px;border-radius:8px;">es-ES</span></div>
+      <div class="stats">
+        <span class="stat-pill" title="連勝天數">🔥 <span id="streakCount">1</span></span>
+        <span class="stat-pill" title="經驗值">⚡ <span id="xpCount">0</span></span>
+      </div>
+    </header>
+
+    <main class="main-content" id="mainView"></main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="learn" onclick="switchTab('learn')">
+        <span class="ico">🗺️</span><span>學習路徑</span>
+      </button>
+      <button class="nav-btn" data-tab="phrasebook" onclick="switchTab('phrasebook')">
+        <span class="ico">🔊</span><span>句型發音庫</span>
+      </button>
+      <button class="nav-btn" data-tab="paco" onclick="switchTab('paco')">
+        <span class="ico">🦉</span><span>Paco 情勒</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Quiz Modal -->
+  <section class="quiz-overlay" id="quizOverlay">
+    <div class="quiz-header">
+      <button class="icon-btn" onclick="closeQuiz()" aria-label="關閉">✕</button>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div style="font-weight:800;color:var(--red);">❤️ <span id="heartsCount">5</span></div>
+    </div>
+    <div class="quiz-body" id="quizBody"></div>
+    <div class="quiz-footer" id="quizFooter">
+      <div class="feedback-box" id="feedbackBox" style="display:none;"></div>
+      <button class="primary-btn" id="quizActionBtn" onclick="handleQuizAction()">檢查答案</button>
+    </div>
+  </section>
+
+  <script>
+    // 內建離線備援題庫（若直接以 file:// 開啟或尚未取得遠端 JSON 時自動啟用）
+    const FALLBACK_LESSONS = [{"lesson_id": "L01", "title": "第 1 課：打招呼與自我介紹 (¿Quiénes somos?)", "accent": "es-ES", "units": [{"unit_id": "L01_U01", "title": "初次見面與自我介紹", "dialogues": [{"id": "l01_u01_01", "speaker": "male", "es": "¡Hola! Me llamo Carlos. ¿Cómo te llamas?", "zh": "你好！我叫 Carlos。你叫什麼名字？", "accepted": ["Hola, me llamo Carlos. ¿Cómo te llamas?", "¡Hola! Yo me llamo Carlos. ¿Cómo te llamas?"], "distractors": ["se llama", "llamo", "eres"], "note": "llamarse 是反身動詞，第一人稱用 me llamo，第二人稱用 te llamas。"}, {"id": "l01_u01_02", "speaker": "female", "es": "Hola, soy Pilar. Encantada.", "zh": "你好，我是 Pilar。很高興認識你。", "accepted": ["Hola, yo soy Pilar. Encantada.", "¡Hola! Soy Pilar. Encantada."], "distractors": ["Encantado", "estoy", "eres"], "note": "女生自我介紹說 Encantada，男生則說 Encantado。"}, {"id": "l01_u01_03", "speaker": "male", "es": "¿De dónde eres?", "zh": "你從哪裡來？", "accepted": ["¿De dónde eres tú?", "¿Tú de dónde eres?"], "distractors": ["estás", "es", "en"], "note": "詢問國籍或出身地固定用 ser（eres），不可用 estar。"}, {"id": "l01_u01_04", "speaker": "female", "es": "Soy de Madrid. ¿Y tú?", "zh": "我是馬德里人。你呢？", "accepted": ["Yo soy de Madrid. ¿Y tú?"], "distractors": ["estoy", "en", "él"], "note": "西班牙文主詞 Yo 常省略，說 Soy de... 即可。"}, {"id": "l01_u01_05", "speaker": "male", "es": "Yo soy de Taiwán. Hablo chino y un poco de español.", "zh": "我來自台灣。我說中文和一點西班牙文。", "accepted": ["Soy de Taiwán. Hablo chino y un poco de español."], "distractors": ["hablas", "habla", "mucho"], "note": "hablar（說）的第一人稱現在式變位為 hablo。"}]}, {"unit_id": "L01_U02", "title": "日常問候與介紹朋友", "dialogues": [{"id": "l01_u02_01", "speaker": "male", "es": "¡Hola, Javier! ¿Qué tal?", "zh": "嗨，Javier！你好嗎？", "accepted": ["Hola, Javier, ¿qué tal?"], "distractors": ["cuál", "quién", "dónde"], "note": "¿Qué tal? 是西班牙最常用的口語問候，長輩平輩皆可用。"}, {"id": "l01_u02_02", "speaker": "female", "es": "¡Muy bien, gracias! ¿Y tú, cómo estás?", "zh": "非常好，謝謝！你呢，過得如何？", "accepted": ["Muy bien, gracias. ¿Y tú, cómo estás?"], "distractors": ["eres", "está", "bueno"], "note": "問候狀態用 estar，對朋友說 ¿cómo estás?，對長輩尊稱說 ¿cómo está?。"}, {"id": "l01_u02_03", "speaker": "male", "es": "Mira, este es mi amigo Luis.", "zh": "你看，這位是我的朋友 Luis。", "accepted": ["¡Mira! Este es mi amigo Luis."], "distractors": ["esta", "estos", "amiga"], "note": "介紹男性用 este es，介紹女性用 esta es。"}, {"id": "l01_u02_04", "speaker": "female", "es": "¡Mucho gusto! Encantada.", "zh": "幸會！很高興認識你。", "accepted": ["Mucho gusto, encantada."], "distractors": ["Muchas gracias", "De nada", "Hasta luego"], "note": "Mucho gusto 男女通用，非常實用的見面禮貌語。"}, {"id": "l01_u02_05", "speaker": "male", "es": "¡Hasta luego! Nos vemos en clase.", "zh": "待會兒見！我們課上見。", "accepted": ["Hasta luego, nos vemos en clase."], "distractors": ["Hasta mañana", "Buenos días", "Pasa"], "note": "西班牙人日常告別最常說 Hasta luego，即使當天不會再見也常這樣說。"}]}, {"unit_id": "L01_U03", "title": "禮貌稱呼與接電話", "dialogues": [{"id": "l01_u03_01", "speaker": "female", "es": "¿Dígame?", "zh": "喂？（請說）", "accepted": ["¿Diga?", "¿Sí, dígame?"], "distractors": ["Hola", "Adiós", "Perdón"], "note": "西班牙本土接電話幾乎都說 ¿Diga? 或更禮貌的 ¿Dígame?。"}, {"id": "l01_u03_02", "speaker": "male", "es": "Buenos días. ¿Está la señora Lara?", "zh": "早安。Lara 女士在嗎？", "accepted": ["Buenos días, ¿está la señora Lara?"], "distractors": ["Buenas tardes", "Buenas noches", "Es"], "note": "詢問某人在不在某處用 estar（¿Está...?）；注意 Buenas tardes 是下午好、Buenas noches 是晚上好。"}, {"id": "l01_u03_03", "speaker": "female", "es": "Un momento, por favor. No, no está en este momento.", "zh": "請稍等。抱歉，她現在不在。", "accepted": ["Un momento, por favor. No está en este momento."], "distractors": ["De nada", "Muchas gracias", "estoy"], "note": "en este momento 意為「此時此刻」。"}, {"id": "l01_u03_04", "speaker": "female", "es": "¿Quiere dejarle algún recado?", "zh": "您想留個口信嗎？", "accepted": ["¿Quiere dejar algún recado?", "¿Le quiere dejar algún recado?"], "distractors": ["Quieres", "Quiero", "teléfono"], "note": "對陌生人或商務電話使用尊稱 usted，動詞 querer 變位為 quiere。"}, {"id": "l01_u03_05", "speaker": "male", "es": "No, muchas gracias. Adiós.", "zh": "不用了，非常感謝。再見。", "accepted": ["No, gracias. Adiós."], "distractors": ["Por favor", "De nada", "Bienvenido"], "note": "禮貌結束通話的標準句型。"}]}]}, {"lesson_id": "L02", "title": "第 2 課：我的世界——住宅、作息、教室與人物 (Mi mundo)", "accent": "es-ES", "units": [{"unit_id": "L02_U01", "title": "描述住宅與房間", "dialogues": [{"id": "l02_u01_01", "speaker": "male", "es": "¿Dónde vives? Vivo en un piso pequeño en el centro de la ciudad.", "zh": "你住在哪裡？我住在市中心一間小公寓裡。", "accepted": ["¿Dónde vives? Yo vivo en un piso pequeño en el centro de la ciudad."], "distractors": ["estoy", "casa", "grande"], "note": "西班牙本土常用 piso 指「公寓」；表達位於某處用「en + 地點」。"}, {"id": "l02_u01_02", "speaker": "female", "es": "¿Cómo es tu piso? Es nuevo, moderno y muy bonito.", "zh": "你的公寓怎麼樣？它很新、很現代又非常漂亮。", "accepted": ["¿Cómo es tu piso? Mi piso es nuevo, moderno y muy bonito."], "distractors": ["está", "nueva", "mucho"], "note": "描述房子本質特徵（新舊、大小、漂亮與否）用 ser + 形容詞。"}, {"id": "l02_u01_03", "speaker": "male", "es": "¿Cuántas habitaciones tiene? Tiene dos dormitorios, un salón, cocina y un cuarto de baño.", "zh": "有幾個房間？有兩間臥室、一間客廳、廚房和一間浴室。", "accepted": ["¿Cuántas habitaciones tiene? Tiene dos dormitorios, un salón, una cocina y un baño."], "distractors": ["Cuántos", "hay", "una"], "note": "habitación 為陰性名詞，疑問詞需配合陰性複數用 ¿Cuántas?；詢問房子配備用 tener。"}, {"id": "l02_u01_04", "speaker": "female", "es": "En el salón hay un sofá, una mesa y dos sillones.", "zh": "客廳裡有一張沙發、一張桌子和兩張單人扶手椅。", "accepted": ["Hay un sofá, una mesa y dos sillones en el salón."], "distractors": ["está", "están", "sillas"], "note": "表達「某處存在某物」固定用 hay + 不定冠詞（un/una）或複數名詞，不可與定冠詞 el/la 連用。"}, {"id": "l02_u01_05", "speaker": "male", "es": "No tiene terraza, pero tiene un balcón, ascensor y aire acondicionado.", "zh": "沒有露台，但有一個陽台、電梯和冷氣。", "accepted": ["No tiene terraza, pero tiene balcón, ascensor y aire acondicionado."], "distractors": ["hay", "calefacción", "una"], "note": "西班牙住宅常見設備：ascensor（電梯）、calefacción（暖氣）、aire acondicionado（冷氣）。"}]}, {"unit_id": "L02_U02", "title": "日常作息與詢問時間", "dialogues": [{"id": "l02_u02_01", "speaker": "female", "es": "¿Qué hora es? Es la una y media de la tarde.", "zh": "現在幾點了？現在是下午一點半。", "accepted": ["¿Qué hora es? Es la una y treinta de la tarde."], "distractors": ["Son", "las", "cuarto"], "note": "1 點鐘是單數，動詞用 Es la una；2 點到 12 點皆用複數 Son las...。"}, {"id": "l02_u02_02", "speaker": "male", "es": "¿A qué hora te levantas? Me levanto a las ocho menos cuarto.", "zh": "你幾點起床？我七點四十五分起床。", "accepted": ["¿A qué hora te levantas? Yo me levanto a las ocho menos cuarto.", "¿A qué hora te levantas? Me levanto a las siete y cuarenta y cinco."], "distractors": ["En", "se", "media"], "note": "詢問「在幾點做某事」用 ¿A qué hora...?；「差一刻鐘到八點（7:45）」說 las ocho menos cuarto。"}, {"id": "l02_u02_03", "speaker": "female", "es": "Por la mañana desayuno café con leche y una tostada.", "zh": "早上我吃早餐配咖啡加牛奶和一片烤吐司。", "accepted": ["Por la mañana yo desayuno café con leche y una tostada.", "Desayuno café con leche y una tostada por la mañana."], "distractors": ["En", "desayunas", "un"], "note": "單獨表達「在上午／下午／晚上」用介系詞 por（por la mañana）；desayunar 為規則 -ar 動詞。"}, {"id": "l02_u02_04", "speaker": "male", "es": "Estudio español en Madrid y mi clase comienza a las diez y cuarto.", "zh": "我在馬德里學西班牙文，我的課十點十五分開始。", "accepted": ["Yo estudio español en Madrid y mi clase comienza a las diez y cuarto.", "Estudio español en Madrid y mi clase empieza a las diez y cuarto."], "distractors": ["estudia", "comienzo", "menos"], "note": "estudiar 第一人稱單數現在式為 estudio；「十點十五分」為 las diez y cuarto。"}, {"id": "l02_u02_05", "speaker": "female", "es": "Regreso a casa a las seis y ceno con mi familia a las nueve.", "zh": "我六點回家，九點和家人一起吃晚餐。", "accepted": ["Vuelvo a casa a las seis y ceno con mi familia a las nueve.", "Yo regreso a casa a las seis y ceno con mi familia a las nueve."], "distractors": ["en", "cena", "son"], "note": "西班牙人晚餐時間普遍較晚（約晚上 9 點至 10 點半）；regresar 和 cenar 皆為規則 -ar 動詞。"}]}, {"unit_id": "L02_U03", "title": "教室物品與空間方位", "dialogues": [{"id": "l02_u03_01", "speaker": "male", "es": "En la clase hay una pizarra, un mapa y veinte sillas.", "zh": "教室裡有一塊黑板、一張地圖和二十張椅子。", "accepted": ["Hay una pizarra, un mapa y veinte sillas en la clase."], "distractors": ["están", "el", "los"], "note": "注意 mapa 雖然以 -a 結尾，但屬於陽性名詞，須搭配 un mapa / el mapa。"}, {"id": "l02_u03_02", "speaker": "female", "es": "La mochila está encima de la mesa y la papelera está debajo.", "zh": "後背包在桌子上面，字紙簍在桌子下面。", "accepted": ["La mochila está sobre la mesa y la papelera está debajo."], "distractors": ["es", "hay", "delante"], "note": "指出特定物品的位置用「定冠詞 + 名詞 + está + 方位詞」；encima de（在…上面）、debajo（在下面）。"}, {"id": "l02_u03_03", "speaker": "male", "es": "El ordenador está al lado de la ventana, allí.", "zh": "電腦就在那邊，窗戶旁邊。", "accepted": ["El ordenador está allí, al lado de la ventana."], "distractors": ["computadora", "es", "aquí"], "note": "西班牙本土稱「電腦」為 ordenador（拉美多用 computadora）；方位副詞依距離近到遠為 aquí → ahí → allí。"}, {"id": "l02_u03_04", "speaker": "female", "es": "¿Dónde están los bolígrafos? Están aquí, encima del cuaderno.", "zh": "原子筆在哪裡？在這裡，筆記本上面。", "accepted": ["¿Dónde están los bolis? Están aquí, encima del cuaderno."], "distractors": ["está", "de el", "allí"], "note": "複數物品用 están；介系詞 de 遇到陽性單數定冠詞 el 時，必須縮寫為 del（encima del cuaderno）。"}, {"id": "l02_u03_05", "speaker": "male", "es": "Mi silla está delante de la mesa y la pizarra está enfrente.", "zh": "我的椅子在桌子前面，黑板就在對面。", "accepted": ["Mi silla está frente a la mesa y la pizarra está enfrente."], "distractors": ["detrás", "es", "debajo"], "note": "delante de 表示「在…前方」，detrás de 表示「在…後方」，enfrente 表示「在對面」。"}]}, {"unit_id": "L02_U04", "title": "描述人物外貌、性格與比較級", "dialogues": [{"id": "l02_u04_01", "speaker": "male", "es": "Me llamo Juan. Soy alto, rubio y tengo los ojos verdes.", "zh": "我叫 Juan。我個子高、金髮，而且有雙綠色的眼睛。", "accepted": ["Me llamo Juan. Yo soy alto, rubio y tengo los ojos verdes."], "distractors": ["Estoy", "alta", "llevo"], "note": "描述身高髮色用 ser（soy alto, rubio）；描述眼睛或頭髮特徵固定用 tener + 定冠詞（tengo los ojos verdes）。"}, {"id": "l02_u04_02", "speaker": "female", "es": "Elisa es morena, tiene el pelo corto y lleva gafas.", "zh": "Elisa 是深色頭髮，留著短髮，而且戴眼鏡。", "accepted": ["Elisa es morena, tiene el pelo corto y usa gafas."], "distractors": ["moreno", "está", "llevan"], "note": "表達「戴眼鏡、穿戴衣物或飾品」固定用動詞 llevar（lleva gafas / lleva una camisa roja）。"}, {"id": "l02_u04_03", "speaker": "male", "es": "Mi amiga Pilar es muy simpática, inteligente y amable.", "zh": "我的朋友 Pilar 非常親切、聰明又友善。", "accepted": ["Pilar, mi amiga, es muy simpática, inteligente y amable."], "distractors": ["simpático", "está", "mucho"], "note": "形容性格特質用 ser；以 -o/-a 結尾的形容詞需配合性別（simpática），以 -e 結尾則男女同形（inteligente, amable）。"}, {"id": "l02_u04_04", "speaker": "female", "es": "Paco es más alto que Pedro, pero Pedro es tan simpático como Paco.", "zh": "Paco 比 Pedro 高，但 Pedro 和 Paco 一樣親切。", "accepted": ["Paco es más alto que Pedro, pero Pedro es igual de simpático que Paco."], "distractors": ["menos", "tanto", "alta"], "note": "比較級句型：較高級用「más + 形容詞 + que」；同等級用「tan + 形容詞 + como」。"}, {"id": "l02_u04_05", "speaker": "male", "es": "Este piso es menos luminoso que el tuyo, pero es más barato.", "zh": "這間公寓沒有你的那麼明亮，但是比較便宜。", "accepted": ["Este piso es menos luminoso que tu piso, pero es más barato."], "distractors": ["Esta", "como", "caro"], "note": "較低級比較句型為「menos + 形容詞 + que」，可同時用來比較人或住宅等事物。"}]}]}];
+
+    const LESSON_FILES = ['./data/lesson1.json', './data/lesson2.json'];
+    let lessons = [];
+    let activeLessonIndex = 0;
+    let activeTab = 'learn';
+    let currentAudio = null;
+    let lastAudioEngine = '優先載入 audio/*.mp3（找不到時自動降級瀏覽器 es-ES 語音）';
+
+    // 狀態儲存於 localStorage
+    const store = {
+      get() {
+        try {
+          return JSON.parse(localStorage.getItem('hola_es_state') || '{}');
+        } catch { return {}; }
+      },
+      save(data) {
+        localStorage.setItem('hola_es_state', JSON.stringify(data));
+      }
+    };
+
+    let userState = Object.assign(
+      { xp: 0, streak: 1, completedUnits: [], lastStudyDate: null },
+      store.get()
+    );
+
+    function syncStatsUI() {
+      document.getElementById('xpCount').textContent = userState.xp;
+      document.getElementById('streakCount').textContent = userState.streak;
+    }
+
+    // 音訊播放：優先 audio/{id}.mp3（或 _slow.mp3），失敗自動降級 Web Speech es-ES
+    function playAudio(id, text, slow = false) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      const suffix = slow ? '_slow' : '';
+      const src = `./audio/${id}${suffix}.mp3`;
+      const audio = new Audio(src);
+      currentAudio = audio;
+
+      audio.play()
+        .then(() => {
+          lastAudioEngine = `MP3 實體音檔：${src}`;
+          updateAudioStatusText();
+        })
+        .catch(() => {
+          speakFallback(text, slow);
+        });
+    }
+
+    function speakFallback(text, slow = false) {
+      if (!('speechSynthesis' in window)) {
+        lastAudioEngine = '此瀏覽器不支援語音朗讀，請執行 generate_audio.py 產生 MP3';
+        updateAudioStatusText();
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'es-ES';
+      utter.rate = slow ? 0.65 : 1.0;
+
+      const voices = window.speechSynthesis.getVoices();
+      const esES = voices.find(v => v.lang && v.lang.toLowerCase() === 'es-es')
+        || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es'));
+      if (esES) {
+        utter.voice = esES;
+        lastAudioEngine = `瀏覽器備援語音：${esES.name} (${esES.lang})`;
+      } else {
+        lastAudioEngine = '瀏覽器預設 es-ES 語音（建議執行 generate_audio.py 產生真人感 MP3）';
+      }
+      updateAudioStatusText();
+      window.speechSynthesis.speak(utter);
+    }
+
+    function updateAudioStatusText() {
+      const el = document.getElementById('audioStatusText');
+      if (el) el.textContent = '🎧 ' + lastAudioEngine;
+    }
+
+    async function loadLessons() {
+      const loaded = [];
+      for (const path of LESSON_FILES) {
+        try {
+          const res = await fetch(path);
+          if (res.ok) loaded.push(await res.json());
+        } catch (e) {
+          // fallback below
+        }
+      }
+      lessons = loaded.length > 0 ? loaded : FALLBACK_LESSONS;
+      renderMain();
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      renderMain();
+    }
+
+    function selectLesson(idx) {
+      activeLessonIndex = idx;
+      renderMain();
+    }
+
+    function renderLessonTabs() {
+      return `<div class="lesson-tabs">${
+        lessons.map((l, idx) => `
+          <button class="lesson-tab ${idx === activeLessonIndex ? 'active' : ''}" onclick="selectLesson(${idx})">
+            ${l.lesson_id}｜第 ${idx + 1} 課
+          </button>
+        `).join('')
+      }</div>`;
+    }
+
+    function renderMain() {
+      syncStatsUI();
+      const main = document.getElementById('mainView');
+      const lesson = lessons[activeLessonIndex];
+      if (!lesson) return;
+
+      if (activeTab === 'learn') {
+        main.innerHTML = `
+          ${renderLessonTabs()}
+          <div class="lesson-banner">
+            <small>${lesson.lesson_id} • 西班牙本土（${lesson.accent}）</small>
+            <h2>${lesson.title}</h2>
+          </div>
+          <div class="path-list">
+            ${lesson.units.map((u, idx) => {
+              const done = userState.completedUnits.includes(u.unit_id);
+              return `
+                <div class="unit-card ${done ? 'done' : ''}" onclick="startUnit(${activeLessonIndex}, ${idx})">
+                  <div class="unit-badge">${done ? '★' : (idx + 1)}</div>
+                  <div class="unit-info">
+                    <h3>${u.title}</h3>
+                    <p>${u.dialogues.length} 句生活對話 • 4 種互動題型</p>
+                  </div>
+                  <div class="start-pill">${done ? '複習' : '開始'}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (activeTab === 'phrasebook') {
+        main.innerHTML = `
+          ${renderLessonTabs()}
+          <div class="audio-status" id="audioStatusText">🎧 ${lastAudioEngine}</div>
+          ${lesson.units.map(u => `
+            <h3 style="margin:14px 0 8px;color:var(--green-dark);">${u.unit_id}｜${u.title}</h3>
+            ${u.dialogues.map(d => `
+              <div class="phrase-card">
+                <div class="phrase-es">${d.es}</div>
+                <div class="phrase-zh">${d.zh}</div>
+                <div>
+                  <button class="mini-btn" onclick='playAudio("${d.id}", ${JSON.stringify(d.es)}, false)'>🔊 正常</button>
+                  <button class="mini-btn" onclick='playAudio("${d.id}", ${JSON.stringify(d.es)}, true)'>🐢 慢速</button>
+                </div>
+                <div class="phrase-note">💡 ${d.note}</div>
+              </div>
+            `).join('')}
+          `).join('')}
+        `;
+      } else if (activeTab === 'paco') {
+        renderPaco(0);
+      }
+    }
+
+    const PACO_STAGES = [
+      { face: '🦉✨', title: '0 天沒學：Paco 超開心', msg: '¡Muy bien! 連勝保持中，今天再練 3 分鐘就能稱霸馬德里街頭！' },
+      { face: '🦉🙂', title: '1 天沒學：溫馨提醒', msg: 'Hola~ 你今天還沒跟西語打招呼喔，5 題只要 2 分鐘！' },
+      { face: '🦉🥺', title: '2 天沒學：開始委屈', msg: '你的西班牙文連勝正在發抖... 你真的忍心丟下我嗎？' },
+      { face: '🦉😢', title: '3 天沒學：情緒勒索啟動', msg: '我幫你把歐西發音都準備好了，你卻連點開都不願意...' },
+      { face: '🦉😤', title: '5 天沒學：Paco 生氣了', msg: '¡Oye! 連勝快斷光了！現在立刻點開第 1 課，不然我明天繼續傳 LINE。' },
+      { face: '🦉🔥', title: '7 天沒學：終極融化警告', msg: 'Paco 已經化為一灘綠色液體。快回來救你的西班牙文！' }
+    ];
+
+    function renderPaco(stageIdx) {
+      const s = PACO_STAGES[stageIdx] || PACO_STAGES[0];
+      document.getElementById('mainView').innerHTML = `
+        <div class="paco-card">
+          <div class="paco-face">${s.face}</div>
+          <h3 style="margin:0 0 6px;">${s.title}</h3>
+          <p style="margin:0;color:var(--muted);font-size:13px;">未來可搭配 GitHub Actions + LINE Messaging API 每日自動發送</p>
+          <div class="line-mock">
+            <div style="font-size:12px;font-weight:700;opacity:0.9;">LINE 官方帳號：Hola西語小幫手</div>
+            <div class="line-bubble">${s.msg}</div>
+          </div>
+          <div class="slider-wrap">
+            <label style="font-size:13px;font-weight:800;">拖動預覽偷懶等級（0 ～ 7 天）</label>
+            <input type="range" min="0" max="${PACO_STAGES.length - 1}" value="${stageIdx}" oninput="renderPaco(Number(this.value))" />
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- Quiz Engine ----------
+    let quiz = null;
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function tokenizeEs(sentence) {
+      return sentence.replace(/[¿¡.,?!]/g, '').trim().split(/\s+/).filter(Boolean);
+    }
+
+    function buildQuestions(unit) {
+      const items = unit.dialogues;
+      const questions = [];
+      items.forEach((item, idx) => {
+        if (idx === 0) {
+          // 1. 聽音選義
+          const others = shuffle(items.filter(x => x.id !== item.id)).slice(0, 3);
+          questions.push({
+            kind: 'listen',
+            item,
+            options: shuffle([item.zh, ...others.map(x => x.zh)]),
+            answer: item.zh
+          });
+        } else if (idx === 1 || idx === 3) {
+          // 2. 詞塊拼句
+          const tokens = tokenizeEs(item.es);
+          const extra = (item.distractors || []).slice(0, 2);
+          questions.push({
+            kind: 'build',
+            item,
+            answerTokens: tokens,
+            bank: shuffle([...tokens, ...extra])
+          });
+        } else if (idx === 2) {
+          // 3. 對話克漏字
+          const words = item.es.split(/\s+/);
+          const targetIdx = Math.min(words.length - 1, Math.max(1, Math.floor(words.length / 2)));
+          const rawWord = words[targetIdx];
+          const cleanWord = rawWord.replace(/[¿¡.,?!]/g, '');
+          const masked = words.map((w, i) => i === targetIdx ? w.replace(cleanWord, '______') : w).join(' ');
+          questions.push({
+            kind: 'cloze',
+            item,
+            masked,
+            answer: cleanWord,
+            options: shuffle([cleanWord, ...(item.distractors || []).slice(0, 3)])
+          });
+        }
+      });
+      // 4. 配對挑戰（取前 4 句）
+      questions.push({
+        kind: 'match',
+        pairs: items.slice(0, 4).map(d => ({ id: d.id, es: d.es, zh: d.zh }))
+      });
+      return questions;
+    }
+
+    function startUnit(lessonIdx, unitIdx) {
+      const unit = lessons[lessonIdx].units[unitIdx];
+      quiz = {
+        unit,
+        questions: buildQuestions(unit),
+        current: 0,
+        hearts: 5,
+        checked: false,
+        selectedOption: null,
+        builtWords: [],
+        usedBankIdx: [],
+        matchLeft: null,
+        matchedIds: new Set(),
+        retryQueue: []
+      };
+      document.getElementById('quizOverlay').classList.add('open');
+      renderQuestion();
+    }
+
+    function closeQuiz() {
+      if (currentAudio) currentAudio.pause();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('quizOverlay').classList.remove('open');
+      quiz = null;
+      renderMain();
+    }
+
+    function renderQuestion() {
+      const q = quiz.questions[quiz.current];
+      const total = quiz.questions.length;
+      document.getElementById('progressFill').style.width = `${Math.round((quiz.current / total) * 100)}%`;
+      document.getElementById('heartsCount').textContent = quiz.hearts;
+
+      const footer = document.getElementById('quizFooter');
+      footer.className = 'quiz-footer';
+      const fb = document.getElementById('feedbackBox');
+      fb.style.display = 'none';
+      const btn = document.getElementById('quizActionBtn');
+      btn.className = 'primary-btn';
+      btn.textContent = '檢查答案';
+      btn.disabled = true;
+      quiz.checked = false;
+      quiz.selectedOption = null;
+      quiz.builtWords = [];
+      quiz.usedBankIdx = [];
+
+      const body = document.getElementById('quizBody');
+
+      if (q.kind === 'listen') {
+        body.innerHTML = `
+          <div class="q-type">題型 1｜聽音選義</div>
+          <p class="q-prompt">聽這句西班牙文，選出正確的中文意思</p>
+          <div class="audio-row">
+            <button class="audio-btn" onclick='playAudio("${q.item.id}", ${JSON.stringify(q.item.es)}, false)'>🔊 播放音檔</button>
+            <button class="audio-btn slow" onclick='playAudio("${q.item.id}", ${JSON.stringify(q.item.es)}, true)'>🐢 慢速</button>
+          </div>
+          <div class="options-grid">
+            ${q.options.map((opt, i) => `
+              <button class="option-btn" data-opt="${i}" onclick="pickOption(${i})">${opt}</button>
+            `).join('')}
+          </div>
+        `;
+        playAudio(q.item.id, q.item.es, false);
+      } else if (q.kind === 'build') {
+        body.innerHTML = `
+          <div class="q-type">題型 2｜詞塊拼句</div>
+          <p class="q-prompt">${q.item.zh}</p>
+          <div class="audio-row">
+            <button class="audio-btn slow" onclick='playAudio("${q.item.id}", ${JSON.stringify(q.item.es)}, true)'>🐢 聽發音提示</button>
+          </div>
+          <div class="answer-tray" id="answerTray"></div>
+          <div class="word-bank" id="wordBank"></div>
+        `;
+        renderWordBuilder();
+      } else if (q.kind === 'cloze') {
+        body.innerHTML = `
+          <div class="q-type">題型 3｜對話克漏字</div>
+          <p class="q-prompt">${q.masked}</p>
+          <p style="margin:0;color:var(--muted);font-size:14px;">中文：${q.item.zh}</p>
+          <div class="options-grid">
+            ${q.options.map((opt, i) => `
+              <button class="option-btn" data-opt="${i}" onclick="pickOption(${i})">${opt}</button>
+            `).join('')}
+          </div>
+        `;
+      } else if (q.kind === 'match') {
+        quiz.matchLeft = null;
+        quiz.matchedIds = new Set();
+        const lefts = shuffle(q.pairs);
+        const rights = shuffle(q.pairs);
+        body.innerHTML = `
+          <div class="q-type">題型 4｜配對挑戰</div>
+          <p class="q-prompt">配對左側西文與右側中文</p>
+          <div class="match-grid">
+            <div style="display:flex;flex-direction:column;gap:10px;" id="matchLeftCol">
+              ${lefts.map(p => `<button class="match-card" data-side="L" data-id="${p.id}" onclick="clickMatch('L','${p.id}',this)">${p.es}</button>`).join('')}
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;" id="matchRightCol">
+              ${rights.map(p => `<button class="match-card" data-side="R" data-id="${p.id}" onclick="clickMatch('R','${p.id}',this)">${p.zh}</button>`).join('')}
+            </div>
+          </div>
+        `;
+        btn.textContent = '完成全部配對後繼續';
+      }
+    }
+
+    function pickOption(idx) {
+      if (quiz.checked) return;
+      const q = quiz.questions[quiz.current];
+      quiz.selectedOption = q.options[idx];
+      document.querySelectorAll('.option-btn').forEach((el, i) => {
+        el.classList.toggle('selected', i === idx);
+      });
+      document.getElementById('quizActionBtn').disabled = false;
+    }
+
+    function renderWordBuilder() {
+      const q = quiz.questions[quiz.current];
+      const tray = document.getElementById('answerTray');
+      const bank = document.getElementById('wordBank');
+      tray.innerHTML = quiz.builtWords.map((item, idx) =>
+        `<button class="chip" onclick="removeBuiltWord(${idx})">${item.word}</button>`
+      ).join('');
+      bank.innerHTML = q.bank.map((w, idx) =>
+        `<button class="chip ${quiz.usedBankIdx.includes(idx) ? 'used' : ''}" onclick="addBuiltWord(${idx})">${w}</button>`
+      ).join('');
+      document.getElementById('quizActionBtn').disabled = quiz.builtWords.length === 0;
+    }
+
+    function addBuiltWord(bankIdx) {
+      if (quiz.checked) return;
+      const q = quiz.questions[quiz.current];
+      quiz.usedBankIdx.push(bankIdx);
+      quiz.builtWords.push({ word: q.bank[bankIdx], bankIdx });
+      renderWordBuilder();
+    }
+
+    function removeBuiltWord(trayIdx) {
+      if (quiz.checked) return;
+      const removed = quiz.builtWords.splice(trayIdx, 1)[0];
+      quiz.usedBankIdx = quiz.usedBankIdx.filter(i => i !== removed.bankIdx);
+      renderWordBuilder();
+    }
+
+    function clickMatch(side, id, el) {
+      if (quiz.matchedIds.has(id)) return;
+      if (side === 'L') {
+        document.querySelectorAll('[data-side="L"]').forEach(b => b.classList.remove('selected'));
+        el.classList.add('selected');
+        quiz.matchLeft = { id, el };
+        const pair = quiz.questions[quiz.current].pairs.find(p => p.id === id);
+        if (pair) playAudio(pair.id, pair.es, false);
+      } else if (side === 'R' && quiz.matchLeft) {
+        if (quiz.matchLeft.id === id) {
+          quiz.matchedIds.add(id);
+          quiz.matchLeft.el.classList.remove('selected');
+          quiz.matchLeft.el.classList.add('matched');
+          el.classList.add('matched');
+          quiz.matchLeft = null;
+          if (quiz.matchedIds.size === quiz.questions[quiz.current].pairs.length) {
+            quiz.checked = true;
+            const footer = document.getElementById('quizFooter');
+            footer.className = 'quiz-footer correct';
+            const fb = document.getElementById('feedbackBox');
+            fb.style.display = 'block';
+            fb.innerHTML = '<strong>🎉 全部配對成功！</strong>歐西語感越來越好了！';
+            const btn = document.getElementById('quizActionBtn');
+            btn.disabled = false;
+            btn.textContent = '完成關卡';
+          }
+        } else {
+          el.classList.add('wrong');
+          quiz.hearts = Math.max(0, quiz.hearts - 1);
+          document.getElementById('heartsCount').textContent = quiz.hearts;
+          setTimeout(() => el.classList.remove('wrong'), 450);
+        }
+      }
+    }
+
+    function normalizeText(s) {
+      return s.toLowerCase().replace(/[¿¡.,?!]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    function handleQuizAction() {
+      const q = quiz.questions[quiz.current];
+      const footer = document.getElementById('quizFooter');
+      const fb = document.getElementById('feedbackBox');
+      const btn = document.getElementById('quizActionBtn');
+
+      if (!quiz.checked) {
+        let isCorrect = false;
+        let correctDisplay = '';
+
+        if (q.kind === 'listen' || q.kind === 'cloze') {
+          isCorrect = quiz.selectedOption === q.answer;
+          correctDisplay = q.kind === 'listen' ? `${q.item.es}（${q.answer}）` : q.item.es;
+        } else if (q.kind === 'build') {
+          const userStr = normalizeText(quiz.builtWords.map(x => x.word).join(' '));
+          const candidates = [q.item.es, ...(q.item.accepted || [])].map(normalizeText);
+          isCorrect = candidates.includes(userStr);
+          correctDisplay = q.item.es;
+        }
+
+        quiz.checked = true;
+        fb.style.display = 'block';
+
+        if (isCorrect) {
+          footer.className = 'quiz-footer correct';
+          fb.innerHTML = `<strong>✅ ¡Exacto! 答對了！</strong><div>${q.item.note}</div>`;
+          btn.className = 'primary-btn';
+        } else {
+          quiz.hearts = Math.max(0, quiz.hearts - 1);
+          document.getElementById('heartsCount').textContent = quiz.hearts;
+          footer.className = 'quiz-footer wrong';
+          fb.innerHTML = `<strong>❌ 正確答案：</strong><div>${correctDisplay}</div><div style="margin-top:4px;">💡 ${q.item.note}</div>`;
+          btn.className = 'primary-btn danger';
+          quiz.questions.push(q); // 錯題排入關卡尾端重練
+        }
+        btn.textContent = '繼續';
+      } else {
+        quiz.current += 1;
+        if (quiz.current >= quiz.questions.length) {
+          finishUnit();
+        } else {
+          renderQuestion();
+        }
+      }
+    }
+
+    function finishUnit() {
+      document.getElementById('progressFill').style.width = '100%';
+      if (!userState.completedUnits.includes(quiz.unit.unit_id)) {
+        userState.completedUnits.push(quiz.unit.unit_id);
+      }
+      userState.xp += 20;
+      const today = new Date().toISOString().slice(0, 10);
+      if (userState.lastStudyDate !== today) {
+        userState.streak = (userState.lastStudyDate ? userState.streak + 1 : 1);
+        userState.lastStudyDate = today;
+      }
+      store.save(userState);
+
+      document.getElementById('quizBody').innerHTML = `
+        <div style="text-align:center;padding:36px 12px;">
+          <div style="font-size:64px;">🎉</div>
+          <h2 style="margin:12px 0 8px;">¡Enhorabuena! 關卡完成</h2>
+          <p style="color:var(--muted);">完成「${quiz.unit.title}」獲得 <strong>+20 XP</strong></p>
+        </div>
+      `;
+      const footer = document.getElementById('quizFooter');
+      footer.className = 'quiz-footer';
+      document.getElementById('feedbackBox').style.display = 'none';
+      const btn = document.getElementById('quizActionBtn');
+      btn.className = 'primary-btn';
+      btn.disabled = false;
+      btn.textContent = '回到學習路徑';
+      btn.onclick = () => {
+        btn.onclick = handleQuizAction;
+        closeQuiz();
+      };
+    }
+
+    // 註冊 Service Worker 支援 iPhone PWA 離線快取
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
+
+    loadLessons();
+  </script>
+</body>
+</html>

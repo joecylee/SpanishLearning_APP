@@ -1,0 +1,255 @@
+{
+  "lesson_id": "L01",
+  "title": "第 1 課：打招呼與自我介紹 (¿Quiénes somos?)",
+  "accent": "es-ES",
+  "units": [
+    {
+      "unit_id": "L01_U01",
+      "title": "初次見面與自我介紹",
+      "dialogues": [
+        {
+          "id": "l01_u01_01",
+          "speaker": "male",
+          "es": "¡Hola! Me llamo Carlos. ¿Cómo te llamas?",
+          "zh": "你好！我叫 Carlos。你叫什麼名字？",
+          "accepted": [
+            "Hola, me llamo Carlos. ¿Cómo te llamas?",
+            "¡Hola! Yo me llamo Carlos. ¿Cómo te llamas?"
+          ],
+          "distractors": [
+            "se llama",
+            "llamo",
+            "eres"
+          ],
+          "note": "llamarse 是反身動詞，第一人稱用 me llamo，第二人稱用 te llamas。"
+        },
+        {
+          "id": "l01_u01_02",
+          "speaker": "female",
+          "es": "Hola, soy Pilar. Encantada.",
+          "zh": "你好，我是 Pilar。很高興認識你。",
+          "accepted": [
+            "Hola, yo soy Pilar. Encantada.",
+            "¡Hola! Soy Pilar. Encantada."
+          ],
+          "distractors": [
+            "Encantado",
+            "estoy",
+            "eres"
+          ],
+          "note": "女生自我介紹說 Encantada，男生則說 Encantado。"
+        },
+        {
+          "id": "l01_u01_03",
+          "speaker": "male",
+          "es": "¿De dónde eres?",
+          "zh": "你從哪裡來？",
+          "accepted": [
+            "¿De dónde eres tú?",
+            "¿Tú de dónde eres?"
+          ],
+          "distractors": [
+            "estás",
+            "es",
+            "en"
+          ],
+          "note": "詢問國籍或出身地固定用 ser（eres），不可用 estar。"
+        },
+        {
+          "id": "l01_u01_04",
+          "speaker": "female",
+          "es": "Soy de Madrid. ¿Y tú?",
+          "zh": "我是馬德里人。你呢？",
+          "accepted": [
+            "Yo soy de Madrid. ¿Y tú?"
+          ],
+          "distractors": [
+            "estoy",
+            "en",
+            "él"
+          ],
+          "note": "西班牙文主詞 Yo 常省略，說 Soy de... 即可。"
+        },
+        {
+          "id": "l01_u01_05",
+          "speaker": "male",
+          "es": "Yo soy de Taiwán. Hablo chino y un poco de español.",
+          "zh": "我來自台灣。我說中文和一點西班牙文。",
+          "accepted": [
+            "Soy de Taiwán. Hablo chino y un poco de español."
+          ],
+          "distractors": [
+            "hablas",
+            "habla",
+            "mucho"
+          ],
+          "note": "hablar（說）的第一人稱現在式變位為 hablo。"
+        }
+      ]
+    },
+    {
+      "unit_id": "L01_U02",
+      "title": "日常問候與介紹朋友",
+      "dialogues": [
+        {
+          "id": "l01_u02_01",
+          "speaker": "male",
+          "es": "¡Hola, Javier! ¿Qué tal?",
+          "zh": "嗨，Javier！你好嗎？",
+          "accepted": [
+            "Hola, Javier, ¿qué tal?"
+          ],
+          "distractors": [
+            "cuál",
+            "quién",
+            "dónde"
+          ],
+          "note": "¿Qué tal? 是西班牙最常用的口語問候，長輩平輩皆可用。"
+        },
+        {
+          "id": "l01_u02_02",
+          "speaker": "female",
+          "es": "¡Muy bien, gracias! ¿Y tú, cómo estás?",
+          "zh": "非常好，謝謝！你呢，過得如何？",
+          "accepted": [
+            "Muy bien, gracias. ¿Y tú, cómo estás?"
+          ],
+          "distractors": [
+            "eres",
+            "está",
+            "bueno"
+          ],
+          "note": "問候狀態用 estar，對朋友說 ¿cómo estás?，對長輩尊稱說 ¿cómo está?。"
+        },
+        {
+          "id": "l01_u02_03",
+          "speaker": "male",
+          "es": "Mira, este es mi amigo Luis.",
+          "zh": "你看，這位是我的朋友 Luis。",
+          "accepted": [
+            "¡Mira! Este es mi amigo Luis."
+          ],
+          "distractors": [
+            "esta",
+            "estos",
+            "amiga"
+          ],
+          "note": "介紹男性用 este es，介紹女性用 esta es。"
+        },
+        {
+          "id": "l01_u02_04",
+          "speaker": "female",
+          "es": "¡Mucho gusto! Encantada.",
+          "zh": "幸會！很高興認識你。",
+          "accepted": [
+            "Mucho gusto, encantada."
+          ],
+          "distractors": [
+            "Muchas gracias",
+            "De nada",
+            "Hasta luego"
+          ],
+          "note": "Mucho gusto 男女通用，非常實用的見面禮貌語。"
+        },
+        {
+          "id": "l01_u02_05",
+          "speaker": "male",
+          "es": "¡Hasta luego! Nos vemos en clase.",
+          "zh": "待會兒見！我們課上見。",
+          "accepted": [
+            "Hasta luego, nos vemos en clase."
+          ],
+          "distractors": [
+            "Hasta mañana",
+            "Buenos días",
+            "Pasa"
+          ],
+          "note": "西班牙人日常告別最常說 Hasta luego，即使當天不會再見也常這樣說。"
+        }
+      ]
+    },
+    {
+      "unit_id": "L01_U03",
+      "title": "禮貌稱呼與接電話",
+      "dialogues": [
+        {
+          "id": "l01_u03_01",
+          "speaker": "female",
+          "es": "¿Dígame?",
+          "zh": "喂？（請說）",
+          "accepted": [
+            "¿Diga?",
+            "¿Sí, dígame?"
+          ],
+          "distractors": [
+            "Hola",
+            "Adiós",
+            "Perdón"
+          ],
+          "note": "西班牙本土接電話幾乎都說 ¿Diga? 或更禮貌的 ¿Dígame?。"
+        },
+        {
+          "id": "l01_u03_02",
+          "speaker": "male",
+          "es": "Buenos días. ¿Está la señora Lara?",
+          "zh": "早安。Lara 女士在嗎？",
+          "accepted": [
+            "Buenos días, ¿está la señora Lara?"
+          ],
+          "distractors": [
+            "Buenas tardes",
+            "Buenas noches",
+            "Es"
+          ],
+          "note": "詢問某人在不在某處用 estar（¿Está...?）；注意 Buenas tardes 是下午好、Buenas noches 是晚上好。"
+        },
+        {
+          "id": "l01_u03_03",
+          "speaker": "female",
+          "es": "Un momento, por favor. No, no está en este momento.",
+          "zh": "請稍等。抱歉，她現在不在。",
+          "accepted": [
+            "Un momento, por favor. No está en este momento."
+          ],
+          "distractors": [
+            "De nada",
+            "Muchas gracias",
+            "estoy"
+          ],
+          "note": "en este momento 意為「此時此刻」。"
+        },
+        {
+          "id": "l01_u03_04",
+          "speaker": "female",
+          "es": "¿Quiere dejarle algún recado?",
+          "zh": "您想留個口信嗎？",
+          "accepted": [
+            "¿Quiere dejar algún recado?",
+            "¿Le quiere dejar algún recado?"
+          ],
+          "distractors": [
+            "Quieres",
+            "Quiero",
+            "teléfono"
+          ],
+          "note": "對陌生人或商務電話使用尊稱 usted，動詞 querer 變位為 quiere。"
+        },
+        {
+          "id": "l01_u03_05",
+          "speaker": "male",
+          "es": "No, muchas gracias. Adiós.",
+          "zh": "不用了，非常感謝。再見。",
+          "accepted": [
+            "No, gracias. Adiós."
+          ],
+          "distractors": [
+            "Por favor",
+            "De nada",
+            "Bienvenido"
+          ],
+          "note": "禮貌結束通話的標準句型。"
+        }
+      ]
+    }
+  ]
+}
