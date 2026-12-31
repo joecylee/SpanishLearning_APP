@@ -19,6 +19,8 @@ import argparse
 import asyncio
 import json
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -36,6 +38,7 @@ VOICES = {
 
 DEFAULT_DATA_DIR = Path("data")
 DEFAULT_AUDIO_DIR = Path("audio")
+DEFAULT_VOLUME = "+50%"
 
 
 def natural_sort_key(path: Path):
@@ -58,21 +61,43 @@ def discover_lesson_files(explicit_files: list[str], data_dir: Path) -> list[Pat
     return files
 
 
+def apply_limiter_boost(mp3_path: Path) -> None:
+    """若系統裝有 ffmpeg，補足聽感響度並加上防爆音限制器（峰值 <= -0.9 dBFS）。"""
+    if not shutil.which("ffmpeg"):
+        return
+    tmp_path = mp3_path.with_suffix(".boost.mp3")
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+            "-i", str(mp3_path),
+            "-af", "volume=2.0dB,alimiter=limit=0.91:attack=5:release=50:level=false",
+            "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "64k",
+            str(tmp_path),
+        ],
+        check=True,
+    )
+    tmp_path.replace(mp3_path)
+
+
 async def generate_one(
     text: str,
     voice: str,
     output_path: Path,
     rate: str = "+0%",
+    volume: str = DEFAULT_VOLUME,
     force: bool = False,
 ) -> str:
-    """產出單一 MP3 音檔，回傳狀態：created / skipped / failed。"""
+    """產出單一 MP3 音檔（預設放大 50% 音量＋防破音保護），回傳狀態：created / skipped / failed。"""
     if output_path.exists() and not force:
         return "skipped"
 
     try:
-        communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate)
+        communicate = edge_tts.Communicate(
+            text=text, voice=voice, rate=rate, volume=volume
+        )
         await communicate.save(str(output_path))
-        print(f"  ✅ 已產生：{output_path.name} ({voice}, rate={rate})")
+        apply_limiter_boost(output_path)
+        print(f"  ✅ 已產生：{output_path.name} ({voice}, rate={rate}, volume={volume})")
         return "created"
     except Exception as exc:
         print(f"  ❌ 產生失敗：{output_path.name} -> {exc}")

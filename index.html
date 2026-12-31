@@ -561,13 +561,13 @@
       }
 
       const suffix = slow ? '_slow' : '';
-      const src = `./audio/${id}${suffix}.mp3`;
+      const src = `./audio/${id}${suffix}.mp3?v=2`;
       const audio = new Audio(src);
       currentAudio = audio;
 
       audio.play()
         .then(() => {
-          lastAudioEngine = `MP3 實體音檔：${src}`;
+          lastAudioEngine = `MP3 實體音檔：./audio/${id}${suffix}.mp3（+50% 響度增強）`;
           updateAudioStatusText();
         })
         .catch(() => {

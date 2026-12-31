@@ -1,6 +1,6 @@
-const CACHE_VERSION = 'spanish-app-v2';
+const CACHE_VERSION = 'spanish-app-v3';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
-const AUDIO_CACHE = 'spanish-app-v1-audio';
+const AUDIO_CACHE = 'spanish-app-v2-audio';
 
 // 預快取核心殼層與題庫 JSON（採用相對路徑以相容 GitHub Pages 子目錄部署）
 const CORE_ASSETS = [
@@ -50,7 +50,7 @@ self.addEventListener('fetch', (event) => {
         if (cached) return cached;
 
         try {
-          const networkResponse = await fetch(request);
+          const networkResponse = await fetch(new Request(request, { cache: 'reload' }));
           if (networkResponse && networkResponse.status === 200) {
             cache.put(request, networkResponse.clone());
           }
