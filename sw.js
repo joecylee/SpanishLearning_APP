@@ -1,5 +1,5 @@
-// v4.1：學習路徑關卡卡片字體放大 1.5 倍（保留 v2-audio 已增益音檔快取）
-const CACHE_VERSION = 'spanish-app-v4.1';
+// v4.2：學習路徑關卡副標補齊雙項目符號（• 5 句生活對話 / • 4 種互動題型），保留 v2-audio 音檔快取
+const CACHE_VERSION = 'spanish-app-v4.2';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const AUDIO_CACHE = 'spanish-app-v2-audio';
 

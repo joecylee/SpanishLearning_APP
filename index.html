@@ -667,7 +667,8 @@
                   <div class="unit-badge">${done ? '★' : (idx + 1)}</div>
                   <div class="unit-info">
                     <h3>${u.title}</h3>
-                    <p><span class="unit-meta-chunk">${u.dialogues.length} 句生活對話</span> <span class="unit-meta-chunk">• 4 種互動題型</span></p>
+                    <!-- v4.2：兩段副標皆加上 • 前綴，使手機雙行換行時上下項目符號整齊對齊 -->
+                    <p><span class="unit-meta-chunk">• ${u.dialogues.length} 句生活對話</span> <span class="unit-meta-chunk">• 4 種互動題型</span></p>
                   </div>
                   <div class="start-pill">${done ? '複習' : '開始'}</div>
                 </div>
