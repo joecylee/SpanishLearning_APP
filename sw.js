@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'spanish-app-v3';
+const CACHE_VERSION = 'spanish-app-v4';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const AUDIO_CACHE = 'spanish-app-v2-audio';
 

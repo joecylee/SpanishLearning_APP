@@ -737,51 +737,105 @@
       return sentence.replace(/[¿¡.,?!]/g, '').trim().split(/\s+/).filter(Boolean);
     }
 
+    let lastFirstQuestionSig = null;
+
+    const PROPER_NAMES = new Set(['carlos', 'pilar', 'javier', 'luis', 'lara', 'juan', 'elisa', 'paco', 'pedro']);
+    const FILLER_WORDS = new Set(['de', 'la', 'el', 'en', 'un', 'no', 'mi', 'tu', 'con', 'que', 'pero', 'por']);
+    const GRAMMAR_FOCUS = new Set(['soy', 'eres', 'es', 'estoy', 'estás', 'está', 'están', 'hay', 'tiene', 'tengo', 'más', 'menos', 'tan', 'este', 'esta', 'ordenador']);
+
+    function pickClozeTargetIndex(words, distractors) {
+      const mid = Math.floor(words.length / 2);
+      const distLow = (distractors || []).map(d => d.toLowerCase());
+      let bestIdx = mid;
+      let bestScore = -Infinity;
+
+      words.forEach((w, i) => {
+        const clean = w.replace(/[¿¡.,?!]/g, '');
+        if (!clean) return;
+        const low = clean.toLowerCase();
+        let score = -Math.abs(i - mid) * 0.5;
+        if (clean.length < 2) score -= 20;
+        if (PROPER_NAMES.has(low)) score -= 15;
+        if (FILLER_WORDS.has(low)) score -= 8;
+        if (GRAMMAR_FOCUS.has(low)) score += 6;
+        if (low.length >= 3 && distLow.some(d => d !== low && d.slice(0, 3) === low.slice(0, 3))) {
+          score += 10;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestIdx = i;
+        }
+      });
+      return bestIdx;
+    }
+
+    function questionSig(unitId, q) {
+      return `${unitId}:${q.kind}:${q.item ? q.item.id : 'match'}`;
+    }
+
     function buildQuestions(unit) {
-      const items = unit.dialogues;
+      // 將關卡內全部對話（含第 5 句）隨機洗牌，確保每一句都會被抽考
+      const shuffledItems = shuffle(unit.dialogues);
+      const baseKinds = ['listen', 'listen', 'build', 'build', 'cloze'];
+      while (baseKinds.length < shuffledItems.length) {
+        baseKinds.push(baseKinds[baseKinds.length % 3]);
+      }
+      const assignedKinds = shuffle(baseKinds.slice(0, shuffledItems.length));
       const questions = [];
-      items.forEach((item, idx) => {
-        if (idx === 0) {
+
+      shuffledItems.forEach((item, idx) => {
+        const kind = assignedKinds[idx];
+        if (kind === 'listen') {
           // 1. 聽音選義
-          const others = shuffle(items.filter(x => x.id !== item.id)).slice(0, 3);
+          const others = shuffle(unit.dialogues.filter(x => x.id !== item.id)).slice(0, 3);
           questions.push({
             kind: 'listen',
             item,
             options: shuffle([item.zh, ...others.map(x => x.zh)]),
             answer: item.zh
           });
-        } else if (idx === 1 || idx === 3) {
+        } else if (kind === 'build') {
           // 2. 詞塊拼句
           const tokens = tokenizeEs(item.es);
-          const extra = (item.distractors || []).slice(0, 2);
+          const extra = shuffle(item.distractors || []).slice(0, 2);
           questions.push({
             kind: 'build',
             item,
             answerTokens: tokens,
             bank: shuffle([...tokens, ...extra])
           });
-        } else if (idx === 2) {
+        } else {
           // 3. 對話克漏字
           const words = item.es.split(/\s+/);
-          const targetIdx = Math.min(words.length - 1, Math.max(1, Math.floor(words.length / 2)));
+          const targetIdx = pickClozeTargetIndex(words, item.distractors);
           const rawWord = words[targetIdx];
           const cleanWord = rawWord.replace(/[¿¡.,?!]/g, '');
           const masked = words.map((w, i) => i === targetIdx ? w.replace(cleanWord, '______') : w).join(' ');
+          const uniqueOpts = [...new Set([cleanWord, ...(item.distractors || [])])].slice(0, 4);
           questions.push({
             kind: 'cloze',
             item,
             masked,
             answer: cleanWord,
-            options: shuffle([cleanWord, ...(item.distractors || []).slice(0, 3)])
+            options: shuffle(uniqueOpts)
           });
         }
       });
-      // 4. 配對挑戰（取前 4 句）
+
+      // 4. 配對挑戰（從全部 5 句中隨機抽 4 句配對）
+      const matchPairs = shuffle(unit.dialogues).slice(0, Math.min(4, unit.dialogues.length));
       questions.push({
         kind: 'match',
-        pairs: items.slice(0, 4).map(d => ({ id: d.id, es: d.es, zh: d.zh }))
+        pairs: matchPairs.map(d => ({ id: d.id, es: d.es, zh: d.zh }))
       });
-      return questions;
+
+      const finalQuestions = shuffle(questions);
+      // 防止離開後立刻重進同一關時，第一題剛好又抽到同一題
+      if (finalQuestions.length > 1 && questionSig(unit.unit_id, finalQuestions[0]) === lastFirstQuestionSig) {
+        [finalQuestions[0], finalQuestions[1]] = [finalQuestions[1], finalQuestions[0]];
+      }
+      lastFirstQuestionSig = questionSig(unit.unit_id, finalQuestions[0]);
+      return finalQuestions;
     }
 
     function startUnit(lessonIdx, unitIdx) {
@@ -952,7 +1006,7 @@
             fb.innerHTML = '<strong>🎉 全部配對成功！</strong>歐西語感越來越好了！';
             const btn = document.getElementById('quizActionBtn');
             btn.disabled = false;
-            btn.textContent = '完成關卡';
+            btn.textContent = (quiz.current + 1 >= quiz.questions.length) ? '完成關卡' : '繼續';
           }
         } else {
           el.classList.add('wrong');
@@ -1002,7 +1056,7 @@
           btn.className = 'primary-btn danger';
           quiz.questions.push(q); // 錯題排入關卡尾端重練
         }
-        btn.textContent = '繼續';
+        btn.textContent = (quiz.current + 1 >= quiz.questions.length) ? '完成關卡' : '繼續';
       } else {
         quiz.current += 1;
         if (quiz.current >= quiz.questions.length) {
