@@ -126,16 +126,17 @@
       flex-direction: column;
       gap: 14px;
     }
+    /* 學習路徑關卡卡片（v4.1：維持左中右同排，全區塊字級放大 1.5 倍 +50%） */
     .unit-card {
       border: 2px solid var(--border);
       border-bottom-width: 5px;
       border-radius: 18px;
-      padding: 16px;
+      padding: 16px 14px;
       background: #fff;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
       transition: transform 0.1s;
     }
@@ -144,14 +145,15 @@
       border-color: var(--gold);
       background: #fffdf0;
     }
+    /* 左側關卡圓圈編號：字級 18px -> 27px（1.5x），圓圈 52px -> 58px 維持視覺平衡 */
     .unit-badge {
-      width: 52px;
-      height: 52px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       background: var(--green);
       color: #fff;
       font-weight: 900;
-      font-size: 18px;
+      font-size: 27px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -162,18 +164,22 @@
       background: var(--gold);
       box-shadow: 0 4px 0 var(--gold-dark);
     }
-    .unit-info { flex: 1; }
-    .unit-info h3 { margin: 0 0 4px; font-size: 16px; }
-    .unit-info p { margin: 0; font-size: 13px; color: var(--muted); }
+    /* 中間關卡標題與副標：標題 16px -> 24px（1.5x），灰黑說明 13px -> 19.5px（1.5x） */
+    .unit-info { flex: 1; min-width: 0; }
+    .unit-info h3 { margin: 0 0 6px; font-size: 24px; line-height: 1.3; }
+    .unit-info p { margin: 0; font-size: 19.5px; line-height: 1.4; color: var(--muted); }
+    .unit-meta-chunk { display: inline-block; white-space: nowrap; }
+    /* 右側開始／複習按鈕：字級 13px -> 19.5px（1.5x），固定不壓縮 */
     .start-pill {
       background: var(--blue);
       color: #fff;
       font-weight: 800;
-      font-size: 13px;
-      padding: 8px 14px;
-      border-radius: 12px;
+      font-size: 19.5px;
+      padding: 10px 14px;
+      border-radius: 13px;
       box-shadow: 0 3px 0 var(--blue-dark);
       white-space: nowrap;
+      flex-shrink: 0;
     }
     /* Quiz overlay */
     .quiz-overlay {
@@ -661,7 +667,7 @@
                   <div class="unit-badge">${done ? '★' : (idx + 1)}</div>
                   <div class="unit-info">
                     <h3>${u.title}</h3>
-                    <p>${u.dialogues.length} 句生活對話 • 4 種互動題型</p>
+                    <p><span class="unit-meta-chunk">${u.dialogues.length} 句生活對話</span> <span class="unit-meta-chunk">• 4 種互動題型</span></p>
                   </div>
                   <div class="start-pill">${done ? '複習' : '開始'}</div>
                 </div>

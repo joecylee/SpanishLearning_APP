@@ -1,4 +1,5 @@
-const CACHE_VERSION = 'spanish-app-v4';
+// v4.1：學習路徑關卡卡片字體放大 1.5 倍（保留 v2-audio 已增益音檔快取）
+const CACHE_VERSION = 'spanish-app-v4.1';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const AUDIO_CACHE = 'spanish-app-v2-audio';
 
