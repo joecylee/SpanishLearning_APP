@@ -1,6 +1,6 @@
-const CACHE_VERSION = 'spanish-app-v1';
+const CACHE_VERSION = 'spanish-app-v2';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
-const AUDIO_CACHE = `${CACHE_VERSION}-audio`;
+const AUDIO_CACHE = 'spanish-app-v1-audio';
 
 // 預快取核心殼層與題庫 JSON（採用相對路徑以相容 GitHub Pages 子目錄部署）
 const CORE_ASSETS = [
@@ -13,7 +13,9 @@ const CORE_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CORE_CACHE).then((cache) => cache.addAll(CORE_ASSETS))
+    caches.open(CORE_CACHE).then((cache) =>
+      cache.addAll(CORE_ASSETS.map((url) => new Request(url, { cache: 'reload' })))
+    )
   );
   self.skipWaiting();
 });
