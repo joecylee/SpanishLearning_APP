@@ -1,5 +1,5 @@
 ---
-description: Hola西語專案協作規則——台灣繁體中文（zh-TW）語音輸入容錯與顯示設定指南
+description: Hola西語專案協作規則——台灣繁體中文（zh-TW）語音輸入容錯、小數點版號遞增與 Git Tag 版本控管規範
 ---
 
 # Hola西語（SpanishLearning_APP）專案協作規則
@@ -16,3 +16,24 @@ description: Hola西語專案協作規則——台灣繁體中文（zh-TW）語�
 - **macOS**：「系統設定 → 鍵盤 → 聽寫 → 語言」只勾選 **「國語（台灣）」**。
 - **Android（Gboard）**：Gboard 設定 →「語音輸入 → 語言」設為 **「中文（繁體 - 台灣）」**。
 - **第三方語音工具**：Whisper 類工具於 Prompt 加上 `請以台灣繁體中文輸出`；訊飛／豆包／搜狗輸入法開啟「繁體輸出」模式。
+
+## 3. GitHub 版本編號、Git Tag 控管與完整註解規範
+- **預設小數點版號遞增（如 `v4.1`、`v4.2`）**：
+  - 以 `v4.0` 為基準，**若使用者沒有特別指示升級主版號，每次推送更新至 GitHub 一律僅在小數點後遞增**（依序為 `v4.1` → `v4.2` → `v4.3`…）。
+  - 若更新涉及前端網頁或靜態資源，須同步將 `sw.js` 的 `CACHE_VERSION` 更新為對應版號（如 `'spanish-app-v4.1'`），確保手機已安裝之 PWA 自動熱更新。
+- **強制建立 Annotated Git Tag（附完整版本註解）**：
+  - 每次推送至 GitHub `main` 分支時，必須同步建立並推送**附註標籤（Annotated Tag）**：
+    ```bash
+    git tag -a v4.x -m "v4.x: <版本摘要標題>
+
+    變更明細：
+    - <修改檔案與功能／介面／音檔調整細節>
+    - <Service Worker 快取版號與相容性說明>"
+    git push origin main
+    git push origin v4.x
+    ```
+- **詳盡註解原則**：
+  - 無論是程式碼內部的關鍵邏輯註解、Git Commit Message 或 Git Tag Annotation，**說明皆須盡量完整具體**（寫明修改原因、數值變化、影響區塊），方便日後查閱版本差異與安全退版。
+- **退回前一版號（Rollback）標準做法**：
+  - 查看所有歷史版號與完整說明：`git tag -l -n20`
+  - 若需退回指定舊版（例如由 `v4.2` 退回 `v4.1`），可將檔案內容還原至該 Tag（`git checkout v4.1 -- .`），並以新修訂提交推送（確保 GitHub Pages 重新部署且手機 Service Worker 順利刷新回舊版畫面）。
