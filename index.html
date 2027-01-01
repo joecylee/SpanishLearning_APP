@@ -181,7 +181,7 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-    /* Quiz overlay */
+    /* Quiz overlay 答題畫面（v4.4：配對雙欄卡片放大 10%，其餘上方題目區與底部檢查答案欄全部放大 20%） */
     .quiz-overlay {
       position: fixed;
       inset: 0;
@@ -202,7 +202,7 @@
     .icon-btn {
       border: none;
       background: transparent;
-      font-size: 22px;
+      font-size: 26.4px; /* 22px -> 26.4px (+20%) */
       cursor: pointer;
       color: var(--muted);
       padding: 4px;
@@ -230,14 +230,14 @@
       gap: 16px;
     }
     .q-type {
-      font-size: 13px;
+      font-size: 15.6px; /* 13px -> 15.6px (+20%) */
       font-weight: 800;
       color: var(--purple);
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
     .q-prompt {
-      font-size: 20px;
+      font-size: 24px; /* 20px -> 24px (+20%) */
       font-weight: 800;
       line-height: 1.4;
       margin: 0;
@@ -253,7 +253,7 @@
       background: var(--blue);
       color: #fff;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 18px; /* 15px -> 18px (+20%) */
       padding: 10px 16px;
       border-radius: 14px;
       cursor: pointer;
@@ -279,7 +279,8 @@
       background: #fff;
       border-radius: 14px;
       padding: 14px 16px;
-      font-size: 16px;
+      font-size: 19.2px; /* 16px -> 19.2px (+20%) */
+      line-height: 1.4;
       font-weight: 700;
       color: var(--text);
       cursor: pointer;
@@ -290,7 +291,7 @@
       color: #0b6998;
     }
     .answer-tray {
-      min-height: 62px;
+      min-height: 68px; /* 62px -> 68px 配合放大後詞塊高度 */
       border-top: 2px solid var(--border);
       border-bottom: 2px solid var(--border);
       padding: 10px 4px;
@@ -309,8 +310,8 @@
       border-bottom-width: 4px;
       background: #fff;
       border-radius: 12px;
-      padding: 8px 13px;
-      font-size: 15px;
+      padding: 9px 14px;
+      font-size: 18px; /* 15px -> 18px (+20%) */
       font-weight: 700;
       cursor: pointer;
       color: var(--text);
@@ -324,17 +325,20 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
+    /* 配對挑戰雙欄卡片：單獨放大 10%（14px -> 15.4px），兼顧清晰度與雙欄單頁高度 */
     .match-card {
       border: 2px solid var(--border);
       border-bottom-width: 4px;
       border-radius: 14px;
-      padding: 12px;
-      font-size: 14px;
+      padding: 12px 10px;
+      font-size: 15.4px; /* 14px -> 15.4px (+10%) */
+      line-height: 1.35;
+      overflow-wrap: anywhere;
       font-weight: 700;
       background: #fff;
       cursor: pointer;
       text-align: center;
-      min-height: 64px;
+      min-height: 66px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -342,6 +346,7 @@
     .match-card.selected { border-color: var(--blue); background: #ddf4ff; }
     .match-card.matched { border-color: var(--green); background: var(--green-light); opacity: 0.55; pointer-events: none; }
     .match-card.wrong { border-color: var(--red); background: var(--red-light); }
+    /* 底部檢查答案／繼續欄與答題解析回饋（全部放大 20%） */
     .quiz-footer {
       border-top: 2px solid var(--border);
       padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
@@ -351,16 +356,16 @@
     .quiz-footer.wrong { background: var(--red-light); border-top-color: var(--red); }
     .feedback-box {
       margin-bottom: 12px;
-      font-size: 14px;
-      line-height: 1.45;
+      font-size: 16.8px; /* 14px -> 16.8px (+20%) */
+      line-height: 1.48;
     }
-    .feedback-box strong { display: block; font-size: 17px; margin-bottom: 4px; }
+    .feedback-box strong { display: block; font-size: 20.4px; margin-bottom: 5px; } /* 17px -> 20.4px (+20%) */
     .primary-btn {
       width: 100%;
       border: none;
       border-radius: 14px;
-      padding: 14px;
-      font-size: 16px;
+      padding: 15px;
+      font-size: 19.2px; /* 16px -> 19.2px (+20%) */
       font-weight: 800;
       color: #fff;
       background: var(--green);
@@ -521,7 +526,7 @@
     <div class="quiz-header">
       <button class="icon-btn" onclick="closeQuiz()" aria-label="關閉">✕</button>
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      <div style="font-weight:800;color:var(--red);">❤️ <span id="heartsCount">5</span></div>
+      <div style="font-weight:800;font-size:19.2px;color:var(--red);">❤️ <span id="heartsCount">5</span></div>
     </div>
     <div class="quiz-body" id="quizBody"></div>
     <div class="quiz-footer" id="quizFooter">
@@ -930,7 +935,7 @@
         body.innerHTML = `
           <div class="q-type">題型 3｜對話克漏字</div>
           <p class="q-prompt">${q.masked}</p>
-          <p style="margin:0;color:var(--muted);font-size:14px;">中文：${q.item.zh}</p>
+          <p style="margin:0;color:var(--muted);font-size:16.8px;line-height:1.45;">中文：${q.item.zh}</p>
           <div class="options-grid">
             ${q.options.map((opt, i) => `
               <button class="option-btn" data-opt="${i}" onclick="pickOption(${i})">${opt}</button>
@@ -1096,9 +1101,9 @@
 
       document.getElementById('quizBody').innerHTML = `
         <div style="text-align:center;padding:36px 12px;">
-          <div style="font-size:64px;">🎉</div>
-          <h2 style="margin:12px 0 8px;">¡Enhorabuena! 關卡完成</h2>
-          <p style="color:var(--muted);">完成「${quiz.unit.title}」獲得 <strong>+20 XP</strong></p>
+          <div style="font-size:76.8px;">🎉</div>
+          <h2 style="margin:12px 0 10px;font-size:28.8px;line-height:1.3;">¡Enhorabuena! 關卡完成</h2>
+          <p style="color:var(--muted);font-size:19.2px;line-height:1.45;">完成「${quiz.unit.title}」獲得 <strong>+20 XP</strong></p>
         </div>
       `;
       const footer = document.getElementById('quizFooter');

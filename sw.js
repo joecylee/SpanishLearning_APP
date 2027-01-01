@@ -1,5 +1,5 @@
-// v4.3：句型發音庫（Phrasebook）全區塊字級放大 20%（1.2x），保留 v2-audio 音檔快取
-const CACHE_VERSION = 'spanish-app-v4.3';
+// v4.4：答題畫面（Quiz）上方題目區與底部檢查答案欄放大 20%，配對雙欄卡片放大 10%（保留 v2-audio 音檔快取）
+const CACHE_VERSION = 'spanish-app-v4.4';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const AUDIO_CACHE = 'spanish-app-v2-audio';
 
