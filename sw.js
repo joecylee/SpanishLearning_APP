@@ -1,5 +1,5 @@
-// v4.2：學習路徑關卡副標補齊雙項目符號（• 5 句生活對話 / • 4 種互動題型），保留 v2-audio 音檔快取
-const CACHE_VERSION = 'spanish-app-v4.2';
+// v4.3：句型發音庫（Phrasebook）全區塊字級放大 20%（1.2x），保留 v2-audio 音檔快取
+const CACHE_VERSION = 'spanish-app-v4.3';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const AUDIO_CACHE = 'spanish-app-v2-audio';
 

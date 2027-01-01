@@ -377,31 +377,37 @@
       background: var(--red);
       box-shadow: 0 4px 0 var(--red-dark);
     }
-    /* Phrasebook */
+    /* Phrasebook 句型發音庫（v4.3：全區塊字級放大 20% / 1.2x） */
+    .phrase-unit-title {
+      margin: 16px 0 10px;
+      color: var(--green-dark);
+      font-size: 22.5px; /* 原 h3 約 18.72px -> 1.2x = 22.5px */
+      line-height: 1.35;
+    }
     .phrase-card {
       border: 2px solid var(--border);
       border-radius: 16px;
-      padding: 14px;
+      padding: 15px;
       margin-bottom: 12px;
       background: #fff;
     }
-    .phrase-es { font-size: 16px; font-weight: 800; color: #1b1b1b; margin-bottom: 4px; }
-    .phrase-zh { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+    .phrase-es { font-size: 19.2px; line-height: 1.38; font-weight: 800; color: #1b1b1b; margin-bottom: 6px; } /* 16px -> 19.2px */
+    .phrase-zh { font-size: 16.8px; line-height: 1.45; color: var(--muted); margin-bottom: 12px; } /* 14px -> 16.8px */
     .phrase-note {
       margin-top: 10px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-radius: 12px;
       background: var(--surface);
-      font-size: 13px;
-      line-height: 1.45;
+      font-size: 15.6px; /* 13px -> 15.6px */
+      line-height: 1.5;
     }
     .mini-btn {
       border: 2px solid var(--border);
       border-bottom-width: 3px;
       background: #fff;
       border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 13px;
+      padding: 7px 12px;
+      font-size: 15.6px; /* 13px -> 15.6px */
       font-weight: 700;
       cursor: pointer;
       margin-right: 6px;
@@ -475,10 +481,11 @@
     }
     .nav-btn span.ico { font-size: 24px; }
     .audio-status {
-      font-size: 12px;
+      font-size: 14.4px; /* v4.3：句型發音庫音訊狀態列放大 20%（12px -> 14.4px） */
+      line-height: 1.4;
       color: var(--muted);
       background: var(--surface);
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       margin-bottom: 12px;
     }
@@ -681,7 +688,7 @@
           ${renderLessonTabs()}
           <div class="audio-status" id="audioStatusText">🎧 ${lastAudioEngine}</div>
           ${lesson.units.map(u => `
-            <h3 style="margin:14px 0 8px;color:var(--green-dark);">${u.unit_id}｜${u.title}</h3>
+            <h3 class="phrase-unit-title">${u.unit_id}｜${u.title}</h3>
             ${u.dialogues.map(d => `
               <div class="phrase-card">
                 <div class="phrase-es">${d.es}</div>
